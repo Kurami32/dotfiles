@@ -15,7 +15,7 @@ hl.env("VISUAL", "micro")
 -- ==== GDK Backends ==== --
 hl.env("GDK_SCALE", "1.0")
 hl.env("GDK_BACKEND", "wayland,x11,*")
-hl.env("SDL_VIDEODRIVER", "wayland")
+hl.env("SDL_VIDEODRIVER", "wayland,x11")
 hl.env("CLUTTER_BACKEND", "wayland")
 
 -- ==== XDG Desktop Portal ==== --

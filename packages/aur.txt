@@ -1,0 +1,12 @@
+ente-auth-bin
+epson-inkjet-printer-escpr
+feishin-bin
+helium-browser-bin
+heroic-games-launcher-bin
+ladybird-bin
+linuwu-sense-dkms-git
+onlyoffice-bin
+protonplus
+vscodium-bin
+yay-bin
+zen-browser-bin

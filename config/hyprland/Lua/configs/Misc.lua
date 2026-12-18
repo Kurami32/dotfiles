@@ -27,7 +27,6 @@ hl.config({
         vrr = 0,
         mouse_move_enables_dpms = false,
         key_press_enables_dpms = false,
-        layers_hog_keyboard_focus = true,
         enable_swallow = true,
         swallow_regex = "^(kitty)$",
         mouse_move_focuses_monitor = true,
@@ -35,4 +34,7 @@ hl.config({
         middle_click_paste = false,
         on_focus_under_fullscreen = true,
     },
+    layers = {
+        layers_hog_keyboard_focus = true,
+    }
 })
