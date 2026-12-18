@@ -39,14 +39,12 @@ grub-btrfs
 gvfs
 gvfs-dnssd
 gvfs-mtp
-hugo
 hyprland
 hyprpicker
 imv
 inotify-tools
 intel-media-driver
 intel-ucode
-jq
 kbd
 kdeconnect
 keychain
@@ -81,7 +79,6 @@ nvidia-open
 nvidia-prime
 nvidia-settings
 nvidia-utils
-opencode
 openssh
 pacman-contrib
 pamixer
@@ -99,7 +96,6 @@ qt6-wayland
 qt6ct
 quickshell
 reflector
-ripgrep
 rsync
 sane
 satty

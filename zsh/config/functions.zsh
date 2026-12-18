@@ -35,12 +35,21 @@ clean() {
   rm -rf ~/.npm/_logs ~/.npm/_npx
   go clean -cache -testcache -modcache
   homeclean
+  cacherm
 }
 
 # small auto-generated leftovers in $HOME
 homeclean() {
   rm -f ~/.ssh/known_hosts.old ~/.wget-hsts ~/.zcompdump*
   rm -rf ~/.nv/ComputeCache
+}
+
+cacherm() {
+  local d
+  for d in /var/tmp /tmp /var/lib/systemd/coredump ~/.cache; do
+    sudo find "$d" -xdev -mindepth 1 -delete 2>/dev/null
+  done
+  sudo find /var/cache -xdev -mindepth 1 -not -path '/var/cache/pacman*' -delete 2>/dev/null
 }
 
 # just a report of stale app dirs, broken symlinks, or launchers with no reference
@@ -130,7 +139,6 @@ rmpkg() {
   (( $# )) || { echo "Usage: rmpkg <pkg...>"; return 1; }
   local p
   for p in "$@"; do
-    echo "== $p =="
     pacman -Qi "$p" | grep -E '^(Install Reason|Required By|Optional For)' || return 1
   done
   sudo pacman -Rcns "$@" && orphans

@@ -225,21 +225,43 @@
           "workspaceFocusedBorderEnabled": true
         },
         {
-          "id": "cpuUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
-          "id": "memUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true,
-          "showSwap": false,
-          "showInGb": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
-          "id": "cpuTemp",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "temp"
+              ]
+            }
+          ]
         },
         {
           "id": "idleInhibitor",
@@ -310,7 +332,15 @@
           "showBatteryTimeOnlyOnBattery": false,
           "showBatteryPowerCharging": false,
           "showBatteryPowerDischarging": false,
-          "batteryStyle": "icon"
+          "batteryStyle": "icon",
+          "batteryDirection": "vertical",
+          "batteryDevices": [
+            {
+              "id": "system",
+              "on": true,
+              "lowOnly": false
+            }
+          ]
         },
         {
           "id": "acerSense",
@@ -408,7 +438,7 @@
       "iconScale": 1,
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "islandBatteryStyle": "solid",
       "islandMediaClockVisible": true,
       "islandHighContrast": true,
@@ -457,21 +487,43 @@
           "workspaceFocusedBorderEnabled": true
         },
         {
-          "id": "cpuUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "usage"
+              ]
+            }
+          ]
         },
         {
-          "id": "memUsage",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true,
-          "showSwap": false,
-          "showInGb": false
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "memory",
+              "vals": [
+                "used"
+              ]
+            }
+          ]
         },
         {
-          "id": "cpuTemp",
+          "id": "sysmon",
           "enabled": true,
-          "minimumWidth": true
+          "popout": "processes",
+          "metrics": [
+            {
+              "device": "cpu",
+              "vals": [
+                "temp"
+              ]
+            }
+          ]
         },
         {
           "id": "idleInhibitor",
@@ -542,7 +594,8 @@
           "showBatteryTimeOnlyOnBattery": false,
           "showBatteryPowerCharging": false,
           "showBatteryPowerDischarging": false,
-          "batteryStyle": "icon"
+          "batteryStyle": "icon",
+          "batteryDirection": "vertical"
         },
         {
           "id": "powerMenuButton",
@@ -636,7 +689,7 @@
       "iconScale": 1,
       "maximizeWidgetIcons": false,
       "maximizeWidgetText": false,
-      "batteryColorMode": "theme",
+      "batteryColorMode": "lowcharging",
       "islandBatteryStyle": "solid",
       "islandMediaClockVisible": true,
       "islandHighContrast": false,
@@ -704,7 +757,7 @@
       "allowWithoutTrigger": false
     }
   },
-  "configVersion": 42,
+  "configVersion": 52,
   "lockScreenWidgetInstances": [
     {
       "id": "lock_clock",
@@ -822,10 +875,12 @@
       "smartAutoHide": false,
       "useOverlayLayer": false,
       "editOnRightClick": false,
+      "showEditWidgetsInContextMenu": true,
       "showOnFullscreen": false,
       "openOnOverview": false,
       "groupByApp": false,
       "separatePinnedAndRunningApps": false,
+      "showRunningApps": true,
       "restoreSpecialWorkspaceOnClick": false,
       "isolateDisplays": false,
       "indicatorStyle": "circle",
@@ -882,9 +937,6 @@
       "smoothLyrics": false,
       "lyrics": false,
       "albumArtAccent": false
-    },
-    "cpu": {
-      "temperature": false
     },
     "battery": {
       "health": true
@@ -1058,5 +1110,10 @@
   "launcherEnterAction": "launch",
   "modalDarkenBackground": true,
   "generateThemeAtStartup": true,
-  "soundLogin": false
+  "soundLogin": false,
+  "motionDuration": 0,
+  "controlCenterColumns": 8,
+  "batteryPopoutStyle": "line",
+  "batteryPopoutPowerStyle": "circle",
+  "reduceMotion": false
 }
