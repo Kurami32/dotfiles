@@ -8,7 +8,7 @@ zshreload() {
 
 mkcd() { mkdir -p "$1" && cd "$1" || return; }
 
-# update system + AUR, then plugins/theme
+# Update system + AUR, then plugins/theme
 update() {
   yay -Syu
   zshup

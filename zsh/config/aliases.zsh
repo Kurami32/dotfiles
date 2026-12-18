@@ -17,7 +17,7 @@ alias fetch='clear && fastfetch'
 alias dclean='docker system df && docker container prune && docker image prune -a && docker builder prune -a'
 alias dmonitor='docker stats --format "table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.NetIO}}\t{{.BlockIO}}"'
 
-# --- cleanup & audit ---
+# --- Cleanup & audit ---
 alias pacnew='sudo find /etc \( -name "*.pacnew" -o -name "*.pacsave" \)'
 alias failed='systemctl --failed; systemctl --user --failed'
 alias jsize='journalctl --disk-usage'
