@@ -49,7 +49,7 @@ MANIFEST=(
   "Downloads/rename-episodes.sh:random scripts/rename-episodes.sh"
 )
 
-# System files
+# System files: "path" or "path:mode" (default mode 644)
 SYSTEM_FILES=(
   /etc/pacman.conf
   /etc/mkinitcpio.conf
@@ -58,12 +58,27 @@ SYSTEM_FILES=(
   /etc/systemd/system/grub-btrfsd.service
   /etc/systemd/zram-generator.conf
   /etc/xdg/reflector/reflector.conf
+
+  # udev / modules / hooks
+  /etc/udev/rules.d/80-nvidia-pm.rules
+  /etc/udev/rules.d/99-powercap.rules
+  /etc/modprobe.d/nvidia.conf
+  /etc/pacman.d/hooks/nvidia.hook
+
+  # systemd overrides
+  /etc/systemd/system/reflector.service.d/override.conf
+  /etc/systemd/system/bluetooth.service.d/override.conf
+  /etc/systemd/journald.conf.d/size.conf
+
+  # misc
+  /etc/libinput/local-overrides.quirks
+  /etc/docker/daemon.json
 )
 
 # Never copied, wherever they appear in a tracked directory.
 EXCLUDES=(
   '.git' '*.log' '.dms-backups'
-  '*.pem' '*.key' '*.jks' 'id_*' '*.sock' 'Cache' 'GPUCache' '*~'
+  '*.pem' '*.key' '*.jks' 'id_*' '*.sock' 'Cache' 'GPUCache' '*~' '.env'
 )
 
 log()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
@@ -126,9 +141,10 @@ backup_extras() {
 }
 
 backup_system() {
-  local f out
+  local entry f out
   log "system files (sudo)"
-  for f in "${SYSTEM_FILES[@]}"; do
+  for entry in "${SYSTEM_FILES[@]}"; do
+    f=${entry%%:*}
     if ! sudo test -f "$f"; then warn "skipped (not found): $f"; continue; fi
     out="$REPO/system$f"
     write_out "$out" sudo cat "$f"
@@ -136,16 +152,23 @@ backup_system() {
 }
 
 restore_system() {
-  local f src
+  local entry f mode src
   log "system files (sudo)"
-  for f in "${SYSTEM_FILES[@]}"; do
+  for entry in "${SYSTEM_FILES[@]}"; do
+    f=${entry%%:*}
+    mode=644
+    [[ $entry == *:* ]] && mode=${entry#*:}
     src="$REPO/system$f"
     [[ -f $src ]] || { warn "skipped (not in repo): $f"; continue; }
     if sudo test -f "$f"; then
       sudo mkdir -p "$RESTORE_BACKUP/system"
       sudo cp --parents -a "$f" "$RESTORE_BACKUP/system/"
     fi
-    sudo install -Dm644 "$src" "$f"
+    if [[ $f == /etc/sudoers.d/* ]] && ! sudo visudo -cf "$src" &>/dev/null; then
+      warn "skipped (invalid sudoers file): $f"
+      continue
+    fi
+    sudo install -Dm"$mode" "$src" "$f"
   done
   warn "system files restored: rebuild/refresh as needed (mkinitcpio -P, grub-mkconfig -o /boot/grub/grub.cfg, daemon-reload)"
 }
@@ -155,7 +178,7 @@ scan_secrets() {
   hits=$(grep -rIlE 'BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}' \
          --exclude-dir=.git "$REPO" 2>/dev/null || true)
   if [[ -n $hits ]]; then
-    warn "possible secrets found:"
+    warn "possible secrets found, do NOT push until you check:"
     printf '     %s\n' "$hits" >&2
   fi
 }

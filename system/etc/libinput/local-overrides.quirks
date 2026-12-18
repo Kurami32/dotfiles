@@ -1,0 +1,5 @@
+[Acer Nitro ANV15-51 Touchpad Fix]
+MatchName=PIXA3848:00 093A:3848 Touchpad
+MatchUdevType=touchpad
+MatchDMIModalias=dmi:*svnAcer:pnNitroANV15-51:*
+AttrEventCode=-BTN_RIGHT
