@@ -19,6 +19,10 @@ MANIFEST=(
   ".zshrc:zsh/.zshrc"
   ".zsh/config:zsh/config"
 
+  # --- gpg agent config and git ---
+  ".gnupg/gpg-agent.conf:gnupg/gpg-agent.conf"
+  ".gitconfig:git/.gitconfig"
+
   # --- ~/.config ---
   ".config/btop/btop.conf:config/btop/btop.conf"
   ".config/btop/themes:config/btop/themes"
@@ -40,6 +44,7 @@ MANIFEST=(
   ".config/micro/bindings.json:config/micro/bindings.json"
   ".config/pipewire:config/pipewire"
   ".config/qt6ct:config/qt6ct"
+  ".config/systemd/user:config/systemd/user"
   ".config/Thunar:config/Thunar"
   ".config/wireplumber:config/wireplumber"
   ".local/share/color-schemes:config/color-schemes"
@@ -219,6 +224,7 @@ case $MODE in
   restore)
     log "replaced files are saved in ${RESTORE_BACKUP/#$HOME/\~}"
     sync_manifest
+    [[ -d $HOME/.gnupg ]] && chmod 700 "$HOME/.gnupg"
     (( SYSTEM )) && restore_system
     log "done. Log out and back in (or reboot) so settings apply."
     ;;
