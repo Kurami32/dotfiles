@@ -54,6 +54,8 @@ source ~/.zsh/themes/powerlevel10k/powerlevel10k.zsh-theme
 #        GPG & SSH
 # ---------------------------
 export GPG_TTY=$TTY
+export SSH_AUTH_SOCK=$(gpgconf --list-dirs agent-ssh-socket)
+gpgconf --launch gpg-agent
 
 # ---------------------------
 #      Safety & UX
@@ -84,8 +86,8 @@ export PATH="$HOME/.local/bin:$PATH"
 # export LIBVA_DRIVER_NAME=nvidia
 # export GBM_BACKEND=mesa # or nvidia-drm
 
-# Start ssh-agent if not already running
-eval "$(keychain --eval --quiet --noask id_ed25519)"
+# Start ssh-agent if not already running (now managed by GPG)
+#eval "$(keychain --eval --quiet --noask id_ed25519)"
 
 # ---------------------------
 #       Modular config
