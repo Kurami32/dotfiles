@@ -18,6 +18,7 @@ MANIFEST=(
   # --- plugins/theme are cloned manually ---
   ".zshrc:zsh/.zshrc"
   ".zsh/config:zsh/config"
+  ".p10k.zsh:zsh/p10k.zsh"
 
   # --- gpg agent config and git ---
   ".gnupg/gpg-agent.conf:gnupg/gpg-agent.conf"
