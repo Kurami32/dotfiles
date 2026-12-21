@@ -1,8 +1,10 @@
 [user]
 	name = Kevin B.
 	email = kurami32_kbm@proton.me
-	signingkey = 76E570FC9D2B896F769D02B2FB4F0F8F0653FAC7
+	signingkey = 30EE619088A093FC!
 [gpg]
 	format = openpgp
 [commit]
 	gpgsign = true
+[tag]
+	gpgSign = true

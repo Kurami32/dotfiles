@@ -22,6 +22,8 @@ MANIFEST=(
 
   # --- gpg agent config and git ---
   ".gnupg/gpg-agent.conf:gnupg/gpg-agent.conf"
+  ".gnupg/pinentry-auto:gnupg/pinentry-auto"
+  ".gnupg/sshcontrol:gnupg/sshcontrol"
   ".gitconfig:git/.gitconfig"
 
   # --- ~/.config ---
@@ -85,6 +87,7 @@ SYSTEM_FILES=(
 EXCLUDES=(
   '.git' '*.log' '.dms-backups'
   '*.pem' '*.key' '*.jks' 'id_*' '*.sock' 'Cache' 'GPUCache' '*~' '.env'
+  '*.asc' 'private-keys-v1.d' 'gpg-backup'
 )
 
 log()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
@@ -226,8 +229,9 @@ case $MODE in
     log "replaced files are saved in ${RESTORE_BACKUP/#$HOME/\~}"
     sync_manifest
     [[ -d $HOME/.gnupg ]] && chmod 700 "$HOME/.gnupg"
+    warn "GPG: import your key first (gpg --import secret-keys.asc), then: gpgconf --kill gpg-agent"
     (( SYSTEM )) && restore_system
-    log "done. Log out and back in (or reboot) so settings apply."
+    log "Done! reboot so settings apply."
     ;;
   packages)
     cmd_packages

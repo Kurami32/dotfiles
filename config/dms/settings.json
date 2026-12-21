@@ -776,11 +776,10 @@
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
-        "autoPosition": true,
+        "autoPosition": false,
         "colorMode": "default",
         "customColor": "#ffffff"
-      },
-      "name": "Clock"
+      }
     },
     {
       "id": "lock_date",
@@ -791,7 +790,7 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "format": "long",
+        "format": "short",
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -819,7 +818,7 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "mode": 1
+        "mode": 2
       }
     },
     {
@@ -839,7 +838,7 @@
     {
       "id": "lock_power",
       "widgetType": "lockPower",
-      "enabled": false,
+      "enabled": true,
       "config": {
         "displayPreferences": [
           "all"
@@ -868,6 +867,7 @@
       "spacing": 7,
       "itemSpacing": 6,
       "margin": 5,
+      "notch": false,
       "bottomGap": 0,
       "transparency": 1,
       "followInterfaceStyle": true,
@@ -1019,11 +1019,10 @@
         "showDigitalSeconds": false,
         "showAnalogNumbers": false,
         "showAnalogSeconds": true,
-        "autoPosition": true,
+        "autoPosition": false,
         "colorMode": "default",
         "customColor": "#ffffff"
-      },
-      "name": "Clock"
+      }
     },
     {
       "id": "lock_date",
@@ -1034,7 +1033,7 @@
           "all"
         ],
         "syncPositionAcrossScreens": true,
-        "format": "long",
+        "format": "short",
         "colorMode": "default",
         "customColor": "#ffffff"
       }
@@ -1070,7 +1069,7 @@
     {
       "id": "lock_power",
       "widgetType": "lockPower",
-      "enabled": false,
+      "enabled": true,
       "config": {
         "displayPreferences": [
           "all"
@@ -1091,7 +1090,7 @@
       }
     }
   ],
-  "lockScreenShowPowerActions": false,
+  "lockScreenShowPowerActions": true,
   "avatarRing": "none",
   "density": "compact",
   "blurForegroundLayers": true,
@@ -1115,5 +1114,8 @@
   "controlCenterColumns": 8,
   "batteryPopoutStyle": "line",
   "batteryPopoutPowerStyle": "circle",
-  "reduceMotion": false
+  "reduceMotion": false,
+  "lockScreenScrimOpacity": 45,
+  "lockScreenBlurStrength": 0,
+  "pauseVideoWallpaperOnBattery": true
 }

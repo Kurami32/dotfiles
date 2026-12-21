@@ -26,3 +26,6 @@ hl.on("hyprland.start", function()
 	hl.exec_cmd("/usr/bin/kdeconnectd")
     --hl.exec_cmd("/usr/bin/kdeconnect-indicator") -- this is optional, not needed with DMS.
 end)
+
+-- GPG ENV VAR
+hl.env("SSH_AUTH_SOCK", os.getenv("XDG_RUNTIME_DIR") .. "/gnupg/S.gpg-agent.ssh")
