@@ -52,7 +52,7 @@ MANIFEST=(
   ".config/wireplumber:config/wireplumber"
   ".local/share/color-schemes:config/color-schemes"
 
-  # --- personal scripts, this is provisional lol, I need to make a proper dir in my laptop ---
+  # personal scripts -- this is provisional lol, I need to make a proper dir for them
   "Desktop/YT-LDP scripts:random scripts/YT-LDP scripts"
   "Downloads/rename-episodes.sh:random scripts/rename-episodes.sh"
 )
@@ -90,13 +90,33 @@ EXCLUDES=(
   '*.asc' 'private-keys-v1.d' 'gpg-backup'
 )
 
+SECRET_NAMES='(^|/)(id_(rsa|dsa|ecdsa|ed25519)|\.env(\..*)?|\.netrc|\.git-credentials|\.npmrc|\.pypirc|known_hosts|authorized_keys|[^/]*\.(pem|key|p12|pfx|jks|kdbx|asc|gpg))$'
+SECRET_PATTERNS=(
+  'BEGIN [A-Z ]*PRIVATE KEY'
+  'gh[pousr]_[A-Za-z0-9]{20,}'
+  'github_pat_[A-Za-z0-9_]{20,}'
+  'glpat-[A-Za-z0-9_-]{20,}'
+  'AKIA[0-9A-Z]{16}'
+  'xox[baprs]-[A-Za-z0-9-]{10,}'
+  'AIza[0-9A-Za-z_-]{35}'
+  'sk-[A-Za-z0-9_-]{20,}'
+  'hooks\.slack\.com/services/[A-Za-z0-9/]+'
+  'discord(app)?\.com/api/webhooks/[0-9]+/[A-Za-z0-9_-]+'
+  'eyJ[A-Za-z0-9_-]{10,}\.eyJ[A-Za-z0-9_-]{10,}\.[A-Za-z0-9_-]{10,}'
+  '[A-Za-z][A-Za-z0-9+.-]*://[^/[:space:]:@]+:[^/[:space:]:@]+@'
+  '[Aa]uthorization:[[:space:]]*(Bearer|Basic|token)[[:space:]]+[A-Za-z0-9._~+/=-]{10,}'
+)
+SECRET_ASSIGN="(password|passwd|secret|token|api[_-]?key|access[_-]?key|auth[_-]?key|private[_-]?key)[\"']?[[:space:]]*[:=][[:space:]]*[\"']?[^\"'[:space:]\${}()<>,;#]{8,}"
+
+SCAN_IGNORE=( 'RofiEmoji.sh' 'p10k.zsh' 'dotfiles.sh' '*.svg' '*.frag' '*.vert' '*.theme' )
+
 log()  { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33m!!\033[0m  %s\n' "$*" >&2; }
 die()  { printf '\033[1;31mxx\033[0m  %s\n' "$*" >&2; exit 1; }
 have() { command -v "$1" &>/dev/null; }
 
 usage() {
-  sed -n '2,11p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
+  sed -n '2,/^$/{/^#/p}' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'
   exit 1
 }
 
@@ -183,13 +203,28 @@ restore_system() {
 }
 
 scan_secrets() {
-  local hits
-  hits=$(grep -rIlE 'BEGIN [A-Z ]*PRIVATE KEY|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|AKIA[0-9A-Z]{16}|xox[baprs]-[A-Za-z0-9-]{10,}' \
-         --exclude-dir=.git "$REPO" 2>/dev/null || true)
-  if [[ -n $hits ]]; then
-    warn "possible secrets found, do NOT push until you check:"
-    printf '     %s\n' "$hits" >&2
+  local x names hits found=0 joined
+  local -a gopts=(-rInE --exclude-dir=.git)
+  for x in "${SCAN_IGNORE[@]}"; do gopts+=(--exclude="$x"); done
+  joined=$(IFS='|'; echo "${SECRET_PATTERNS[*]}")
+  # files that should never be here (by name)
+  names=$(cd "$REPO" && find . -path ./.git -prune -o -type f -print | sed 's|^\./||' | grep -E "$SECRET_NAMES" || true)
+  if [[ -n $names ]]; then
+    warn "files that should not be in a public repo:"
+    printf '%s\n' "$names" | sed 's/^/     /' >&2
+    found=1
   fi
+  # known token formats and name=value
+  hits=$({ grep "${gopts[@]}" -e "$joined" "$REPO"
+           grep "${gopts[@]}" -i -e "$SECRET_ASSIGN" "$REPO"; } 2>/dev/null \
+         | grep -v 'scan:ignore' | cut -d: -f1,2 | sed "s|^$REPO/||" | sort -u)
+  if [[ -n $hits ]]; then
+    warn "possible secrets (file:line):"
+    printf '%s\n' "$hits" | sed 's/^/     /' >&2
+    found=1
+  fi
+  (( found )) && warn "possible secrets found, do NOT push until you check"
+  return $found
 }
 
 cmd_packages() {
@@ -215,7 +250,9 @@ for a in "$@"; do
   esac
 done
 
-have rsync || die "rsync is required (sudo pacman -S rsync)"
+case $MODE in
+  backup|restore) have rsync || die "rsync is required (sudo pacman -S rsync)" ;;
+esac
 
 case $MODE in
   backup)
