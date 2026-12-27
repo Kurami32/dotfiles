@@ -11,9 +11,16 @@ ufw.service
 upower.service
 cups.socket
 docker.socket
+systemd-factory-reset.socket
+systemd-pcrextend.socket
+systemd-storage-block.socket
+systemd-storage-fs.socket
+systemd-sysext.socket
+systemd-sysupdate.socket
 systemd-userdbd.socket
 remote-fs.target
 fstrim.timer
+man-db.timer
 paccache.timer
 reflector.timer
 snapper-cleanup.timer

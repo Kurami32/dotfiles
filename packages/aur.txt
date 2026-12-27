@@ -1,4 +1,3 @@
-dux-qt-runtime-bin
 ente-auth-bin
 epson-inkjet-printer-escpr
 feishin-bin
